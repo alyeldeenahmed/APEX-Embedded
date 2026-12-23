@@ -47,6 +47,7 @@ class MotorTelemetry:
 
 
 class CarLink:
+    command_horizon_us = 80000
     def __init__(self, port, on_event=None, *, speed_details=False):
         self.port = port
         self.decoder = Decoder()
@@ -104,7 +105,7 @@ class CarLink:
                     if event['boot'] != self.boot:
                         session_error = 'ESP restarted during session'
                     elif event['link_lost']:
-                        session_error = 'Pi receipts lost; start a new explicit session after recovery'
+                        session_error = 'Host receipts lost; start a new explicit session after recovery'
                     if session_error:
                         self.session = None
                 self.last = event
@@ -116,7 +117,7 @@ class CarLink:
             raise RuntimeError(session_error)
         return events
 
-    def request(self, action, expected, steering=0., acceleration=0.):
+    def request(self, action, expected, steering=0., acceleration=0., *, target=0):
         if self.session is None or self.last is None:
             raise RuntimeError('Install and arm an explicit session first')
         if self.last_received is None or time.monotonic()-self.last_received > .05:
@@ -126,8 +127,8 @@ class CarLink:
         stamp = self.last['now_us']
         packet = encode(action=action, sequence=self.sequence, boot=self.boot,
                         session=self.session, epoch=1, command_id=ident,
-                        created_us=stamp, deadline_us=stamp+80000,
-                        steering=steering, acceleration=acceleration)
+                        created_us=stamp, deadline_us=stamp+self.command_horizon_us,
+                        steering=steering, acceleration=acceleration, target=target)
         self._write(packet)
         end = time.monotonic()+.08
         while time.monotonic() < end:

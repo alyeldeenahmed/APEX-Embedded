@@ -1,0 +1,47 @@
+APEX V11 - OPPOSITE HEADER PIN REVISION
+
+Use this package only after rewiring to the NEW map below.
+Viewed component side, antenna up and USB sockets down: all signal GPIOs
+are on the RIGHT header. 3V3 power stays on the LEFT header.
+Numbers are printed GPIO labels, NOT physical header pin positions.
+
+Component signal        OLD GPIO       NEW GPIO
+MT6701 SDA              10             1
+MT6701 SCL              11             2
+MPU6050 SDA             8              39
+MPU6050 SCL             9              40
+MPU6050 INT             7              21
+ESC signal             4              41
+Servo signal           5              42
+
+MT6701 VDD -> 3V3; GND -> GND; ANALOG/PWM unconnected.
+MPU VCC -> 3V3; GND and AD0 -> GND; XDA/XCL unconnected.
+Both separate I2C buses pull up to 3.3 V only. Check existing pull-ups.
+Keep common actuator signal ground; never feed BEC 6V to ESP power.
+GPIO19 is unused. GPIO20,35,36,37,38,43,44,48 are also not allocated.
+GPIO39-42 are external JTAG pins: do not connect an external JTAG debugger
+at the same time. COM/UART0 and native USB pins remain available.
+The 3V3 pin cannot be moved by firmware; route its wire across the board
+or use an insulated 3.3 V distribution connector near the encoder harness.
+
+UPLOAD
+1. Disconnect motor battery and USB before changing wiring.
+2. Rewire using this map; reconnect USB through COM port.
+3. Open firmware/laptop_manual/laptop_manual.ino in Arduino IDE.
+   Keep all accompanying .h files in its folder.
+4. Use ESP32S3 Dev Module, 16 MB flash, OPI PSRAM, USB CDC On Boot disabled,
+   and the COM port used before. Compile and upload.
+5. Close Serial Monitor; run Start_Integrated_COM3.cmd (edit port if needed).
+6. Keep DISARMED for sensor checks. Confirm IMU ready with no repeated bus
+   faults; encoder counts should change when turned by hand, and bus-error
+   counters should not keep growing.
+
+Only the pin assignment and removal of hardcoded actuator GPIO numbers
+changed. Telemetry bytes, Pi decoder, controller gains and manual STOP policy
+are unchanged. Old V11 ZIPs and older wiring reports use the OLD pin map.
+Changing pins does not establish that the previous I2C failures are fixed.
+This revision requires real hardware verification after upload.
+
+Manual V11 retains its existing manual-stop-only behavior. Do not perform
+sensor checks with motor power connected. No upload or motor command was
+performed when preparing this package.

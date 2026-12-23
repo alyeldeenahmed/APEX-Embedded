@@ -1,10 +1,16 @@
-**Actuator build:** `python tools/build_firmware.py --vehicle --enable-outputs` includes physical ESC/servo PWM after calibration gates pass. See [output commissioning](CAR_INTEGRATION.md#4-enable-physical-commands-after-calibration). This is not an automatic ARM or a hardware acceptance claim.
-
-**ESP32–Pi integration · 27 November 2026.** [Upload the ESP sketch and verify the four-message receipt watchdog on Windows or Pi](INTEGRATION_START_HERE.md). The vehicle firmware and Pi serial client must be deployed together.
-
-**Current TT-02 vehicle build** — [MT6701 wiring, firmware upload and Pi commands](CAR_INTEGRATION.md). Use these assignments for the assembled car.
-
 # APEX Embedded
+
+## Current project record
+
+Start with the [project architecture, components, measurements and current wiring](docs/PROJECT_RECORD.md), [verification register](docs/PROJECT_VERIFICATION.md), and [remaining work](docs/PROJECT_REMAINING_WORK.md).
+
+Current laptop firmware is **manual V11 with opposite-header pins**: encoder SDA/SCL **1/2**, IMU SDA/SCL/INT **39/40/21**, ESC **41**, servo **42**. Upload `firmware/laptop_manual/laptop_manual.ino`; follow [rewiring instructions](docs/V11_OPPOSITE_HEADER.txt). The Pi decoder wire format is unchanged.
+
+The owner reports successful Pi reception. Sensor reliability is still open: the latest screenshot showed IMU bus faults and increasing encoder read errors. V11 has manual STOP behavior and is not an approved autonomous safety configuration. Other firmware profiles keep their own pins and policies.
+
+Use [the receive-only Pi decoder](pi_decoder_test.py) and [frame specification](docs/ESP_TO_PI_TELEMETRY_V1.md). Older milestone text below describes earlier configurations and must not override this current record.
+
+## Historical milestones and reference implementations
 
 Latest review: [Control and Perception interface audit](docs/INTERFACE_AUDIT_2026_11_09.md).
 Control requires measured wheel direction; unsigned driving is not approved.

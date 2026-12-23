@@ -1,3 +1,5 @@
+> Historical / separate-profile reference. Current manual V11 uses the opposite-header map in [the project record](docs/PROJECT_RECORD.md). Do not use the older pins below for current V11.
+
 # TT-02 integration | ESP32-S3 and Raspberry Pi 5
 
 **Integration update · 27 November 2026.** Start with the [ESP and Pi receipt check](INTEGRATION_START_HERE.md). This supersedes older wiring PDFs for signal assignments: ESC GPIO4, servo GPIO5, IMU INT GPIO7, MT6701 SDA/SCL GPIO10/11 (GPIO12 unused). Never combine the old bench pin map with this firmware.

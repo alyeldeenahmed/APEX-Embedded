@@ -1,3 +1,5 @@
+> Historical / separate-profile reference. Current manual V11 uses the opposite-header map in [the project record](docs/PROJECT_RECORD.md). Do not use the older pins below for current V11.
+
 # APEX ESP32–Pi integration · 28 November 2026
 
 The ESP32-S3 sends motor-encoder and IMU telemetry. The Pi confirms receipt of each complete report over the same USB cable. The included Windows client can stand in for the Pi during bench testing.

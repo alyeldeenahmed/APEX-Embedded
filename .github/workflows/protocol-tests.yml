@@ -37,6 +37,10 @@ jobs:
         run: |
           arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core install esp32:esp32@3.3.0 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile explicit manual-stop-only laptop test
+        run: python tools/build_firmware.py --laptop-manual
+      - name: Compile full closed-loop integrated car
+        run: python tools/build_firmware.py --integrated
       - name: Compile N16R8 UART telemetry prototype
         run: python tools/build_firmware.py
       - name: Compile MPU-6050 acquisition mode

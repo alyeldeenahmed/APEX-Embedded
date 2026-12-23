@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--firmware', action='store_true', help='Also compile all eight target profiles')
+    parser.add_argument('--firmware', action='store_true', help='Also compile all ten target profiles')
     parser.add_argument('--report', type=Path, default=ROOT/'build/software-validation.json')
     args = parser.parse_args()
     results = []
@@ -33,7 +33,7 @@ def main():
         run('C++/Python packet compatibility', [sys.executable, 'tools/check_cpp_packets.py'])
         run('Pi/ESP32 receipt round trip', [sys.executable, 'tools/check_pi_receipts.py'])
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ('mpu6050', 'vehicle', 'endpoint', 'mt6701'):
+            for name in ('mpu6050', 'vehicle', 'endpoint', 'mt6701', 'integrated', 'laptop_manual'):
                 exe = str(Path(tmp)/('test_'+name+('.exe' if os.name == 'nt' else '')))
                 if run(name+' compile', [compiler, '-std=c++11', '-Wall', '-Wextra', '-Werror',
                                        '-I.', 'tests/test_'+name+'.cpp', '-o', exe]):
@@ -43,11 +43,11 @@ def main():
                             reason='Install g++ or set CXX to its executable'))
     if args.firmware:
         if shutil.which('arduino-cli'):
-            for mode in ([], ['--encoder-bench'], ['--imu'], ['--bench'], ['--vehicle'], ['--vehicle','--enable-outputs'], ['--vehicle','--telemetry-hz','200'], ['--vehicle','--wheel-diagnostics-v2']):
+            for mode in ([], ['--integrated'], ['--laptop-manual'], ['--encoder-bench'], ['--imu'], ['--bench'], ['--vehicle'], ['--vehicle','--enable-outputs'], ['--vehicle','--telemetry-hz','200'], ['--vehicle','--wheel-diagnostics-v2']):
                 run('Firmware '+(' '.join(mode) or 'simulation'),
                     [sys.executable, 'tools/build_firmware.py', *mode])
         else:
-            results.append(dict(name='Eight firmware builds', status='BLOCKED',
+            results.append(dict(name='Ten firmware builds', status='BLOCKED',
                                 reason='Arduino CLI and pinned ESP32 core required; see BUILD.md'))
     revision = subprocess.run(['git','rev-parse','HEAD'], cwd=ROOT, text=True, capture_output=True)
     dirty = subprocess.run(['git','status','--porcelain'], cwd=ROOT, text=True, capture_output=True)

@@ -1,3 +1,5 @@
+> Current status: see [PROJECT_RECORD.md](PROJECT_RECORD.md), [PROJECT_VERIFICATION.md](PROJECT_VERIFICATION.md) and [PROJECT_REMAINING_WORK.md](PROJECT_REMAINING_WORK.md). The entries below are historical and do not describe the latest physical test results.
+
 # Progress — integrated implementation, 9 November 2026
 
 ## Current pre-hardware work - verified 9 November 2026

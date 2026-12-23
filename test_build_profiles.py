@@ -25,6 +25,17 @@ class BuildProfileTests(unittest.TestCase):
         self.assertIn('-DAPEX_ENABLE_OUTPUTS=0', command[command.index('--build-property')+1])
         self.assertEqual(Path(command[command.index('--output-dir')+1]).name, 'vehicle')
 
+    def test_integrated_profile(self):
+        command=self.command('--integrated')
+        self.assertEqual(Path(command[-1]).name,'integrated_car')
+        self.assertEqual(Path(command[command.index('--output-dir')+1]).name,'integrated-car')
+        self.assertNotIn('-DAPEX_VEHICLE=0',command[command.index('--build-property')+1])
+
+    def test_manual_laptop_profile_is_separate(self):
+        command=self.command('--laptop-manual')
+        self.assertEqual(Path(command[-1]).name,'laptop_manual')
+        self.assertEqual(Path(command[command.index('--output-dir')+1]).name,'laptop-manual')
+
     def test_bench_cannot_enable_outputs(self):
         for args in [[], ['--imu'], ['--bench'], ['--encoder-bench']]:
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()):

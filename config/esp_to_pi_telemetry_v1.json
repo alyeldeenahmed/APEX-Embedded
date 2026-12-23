@@ -1,0 +1,442 @@
+{
+  "id": "APEX-ESP-PI-TLM-001",
+  "revision": "1.0",
+  "date": "2026-12-08",
+  "scope": "ESP to Pi only; no actuator-policy changes",
+  "transport": {
+    "kind": "USB-to-UART through ESP COM connector",
+    "baud": 921600,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "byte_order": "little",
+    "float": "IEEE754 binary32",
+    "port_owner": "apex_esp_bridge",
+    "udev_alias": "/dev/apex_esp"
+  },
+  "core": {
+    "rate_hz": 100,
+    "bytes_per_pair": 96,
+    "pairing": "CRC-valid type-01 plus type-03, same sequence in confirmed boot",
+    "data": {
+      "type": 1,
+      "version": 1,
+      "length": 54,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 2,
+          "name": "marker",
+          "encoding": "bytes",
+          "meaning": "A5 5A"
+        },
+        {
+          "offset": 2,
+          "size": 1,
+          "name": "type",
+          "encoding": "uint8",
+          "meaning": "0x01"
+        },
+        {
+          "offset": 3,
+          "size": 1,
+          "name": "version",
+          "encoding": "uint8",
+          "meaning": "1"
+        },
+        {
+          "offset": 4,
+          "size": 1,
+          "name": "flags",
+          "encoding": "uint8",
+          "meaning": "validity and legacy indicators"
+        },
+        {
+          "offset": 5,
+          "size": 1,
+          "name": "reserved",
+          "encoding": "uint8",
+          "meaning": "zero"
+        },
+        {
+          "offset": 6,
+          "size": 2,
+          "name": "sequence",
+          "encoding": "uint16",
+          "meaning": "wrap modulo 65536"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "name": "legacy_imu_us",
+          "encoding": "uint32",
+          "meaning": "low 32 bits; type-03 is authoritative"
+        },
+        {
+          "offset": 12,
+          "size": 12,
+          "name": "gyro_xyz",
+          "encoding": "3*float32",
+          "meaning": "rad/s, bias retained"
+        },
+        {
+          "offset": 24,
+          "size": 12,
+          "name": "accel_xyz",
+          "encoding": "3*float32",
+          "meaning": "m/s2, gravity retained"
+        },
+        {
+          "offset": 36,
+          "size": 4,
+          "name": "encoder_ticks",
+          "encoding": "int32",
+          "meaning": "signed accumulated motor counts; modulo 2^32 differences"
+        },
+        {
+          "offset": 40,
+          "size": 4,
+          "name": "wheel_speed",
+          "encoding": "float32",
+          "meaning": "m/s, forward positive"
+        },
+        {
+          "offset": 44,
+          "size": 2,
+          "name": "wheel_age_us",
+          "encoding": "uint16",
+          "meaning": "saturates 65535"
+        },
+        {
+          "offset": 46,
+          "size": 4,
+          "name": "steering_angle",
+          "encoding": "float32",
+          "meaning": "commanded equivalent road-wheel radians; left positive"
+        },
+        {
+          "offset": 50,
+          "size": 2,
+          "name": "steering_age_us",
+          "encoding": "uint16",
+          "meaning": "saturates 65535"
+        },
+        {
+          "offset": 52,
+          "size": 2,
+          "name": "crc",
+          "encoding": "uint16",
+          "meaning": "CRC over bytes 2..51"
+        }
+      ]
+    },
+    "timing": {
+      "type": 3,
+      "version": 1,
+      "length": 42,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 2,
+          "name": "marker",
+          "encoding": "bytes",
+          "meaning": "A5 5A"
+        },
+        {
+          "offset": 2,
+          "size": 1,
+          "name": "type",
+          "encoding": "uint8",
+          "meaning": "0x03"
+        },
+        {
+          "offset": 3,
+          "size": 1,
+          "name": "version",
+          "encoding": "uint8",
+          "meaning": "1"
+        },
+        {
+          "offset": 4,
+          "size": 2,
+          "name": "sequence",
+          "encoding": "uint16",
+          "meaning": "same as data frame"
+        },
+        {
+          "offset": 6,
+          "size": 1,
+          "name": "present",
+          "encoding": "uint8",
+          "meaning": "bit0 IMU, bit1 wheel interval, bit2 steering write"
+        },
+        {
+          "offset": 7,
+          "size": 1,
+          "name": "reserved",
+          "encoding": "uint8",
+          "meaning": "zero"
+        },
+        {
+          "offset": 8,
+          "size": 8,
+          "name": "report_us",
+          "encoding": "uint64",
+          "meaning": "ESP snapshot time"
+        },
+        {
+          "offset": 16,
+          "size": 8,
+          "name": "imu_us",
+          "encoding": "uint64",
+          "meaning": "IMU data-ready source time"
+        },
+        {
+          "offset": 24,
+          "size": 8,
+          "name": "wheel_us",
+          "encoding": "uint64",
+          "meaning": "count-latch endpoint; no half-window subtraction"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "name": "steering_us",
+          "encoding": "uint64",
+          "meaning": "last successful servo API write; not physical shaft response"
+        },
+        {
+          "offset": 40,
+          "size": 2,
+          "name": "crc",
+          "encoding": "uint16",
+          "meaning": "CRC over bytes 2..39"
+        }
+      ]
+    }
+  },
+  "crc": {
+    "name": "CRC-16/CCITT-FALSE",
+    "polynomial": "0x1021",
+    "initial": "0xFFFF",
+    "reflected": false,
+    "xor_out": "0x0000",
+    "wire_endian": "little",
+    "check_123456789": "0x29B1"
+  },
+  "data_flags": {
+    "0": "imu_valid",
+    "1": "wheel_valid",
+    "2": "steering_valid",
+    "3": "legacy calibrating/startup-settling indicator, not proof of bias calibration",
+    "4": "standstill legacy bit; keep zero for this deployment",
+    "5": "steering_measured; zero without physical angle sensor",
+    "6": "reset_seen hint; boot nonce is authoritative",
+    "7": "reserved zero"
+  },
+  "auxiliary": [
+    {
+      "type": 17,
+      "version": 1,
+      "length": 64,
+      "rate_hz": 10,
+      "role": "boot identity and command/output status; mandatory",
+      "fields": [
+        {
+          "offset": 0,
+          "size": 2,
+          "name": "marker",
+          "encoding": "bytes"
+        },
+        {
+          "offset": 2,
+          "size": 1,
+          "name": "type",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 3,
+          "size": 1,
+          "name": "version",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 4,
+          "size": 1,
+          "name": "code",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 5,
+          "size": 1,
+          "name": "flags",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 6,
+          "size": 1,
+          "name": "unacknowledged_pairs",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 7,
+          "size": 1,
+          "name": "reserved",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 8,
+          "size": 4,
+          "name": "boot",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 12,
+          "size": 4,
+          "name": "command_sequence",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 16,
+          "size": 4,
+          "name": "session",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 20,
+          "size": 4,
+          "name": "epoch",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 24,
+          "size": 4,
+          "name": "response_command_id",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 28,
+          "size": 4,
+          "name": "held_command_id",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 32,
+          "size": 8,
+          "name": "now_us",
+          "encoding": "uint64"
+        },
+        {
+          "offset": 40,
+          "size": 8,
+          "name": "applied_us",
+          "encoding": "uint64"
+        },
+        {
+          "offset": 48,
+          "size": 4,
+          "name": "steering_rad",
+          "encoding": "float32"
+        },
+        {
+          "offset": 52,
+          "size": 4,
+          "name": "effort",
+          "encoding": "float32"
+        },
+        {
+          "offset": 56,
+          "size": 2,
+          "name": "parser_errors",
+          "encoding": "uint16"
+        },
+        {
+          "offset": 58,
+          "size": 4,
+          "name": "tx_drops",
+          "encoding": "uint32"
+        },
+        {
+          "offset": 62,
+          "size": 2,
+          "name": "crc",
+          "encoding": "uint16"
+        }
+      ]
+    },
+    {
+      "type": 2,
+      "version": 1,
+      "length": 14,
+      "rate_hz": 1,
+      "role": "ESP clock cross-check",
+      "fields": [
+        {
+          "offset": 0,
+          "size": 2,
+          "name": "marker",
+          "encoding": "bytes"
+        },
+        {
+          "offset": 2,
+          "size": 1,
+          "name": "type",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 3,
+          "size": 1,
+          "name": "version",
+          "encoding": "uint8"
+        },
+        {
+          "offset": 4,
+          "size": 8,
+          "name": "esp_time_us",
+          "encoding": "uint64"
+        },
+        {
+          "offset": 12,
+          "size": 2,
+          "name": "crc",
+          "encoding": "uint16"
+        }
+      ]
+    },
+    {
+      "type": 20,
+      "version": 1,
+      "length": 128,
+      "rate_hz": 10,
+      "role": "optional controller diagnostic extension; peer acceptance required"
+    }
+  ],
+  "validity_rules": [
+    "continuous zero-speed reports",
+    "only advancing acquisition stamps are fresh",
+    "invalid/duplicate observations are not published as fresh",
+    "source/report/receipt times are distinct",
+    "zero payload with valid=0 is not a parked measurement",
+    "IMU axes must be confirmed before vehicle-frame imu_valid=1",
+    "Pi applies wheel half-window correction",
+    "do not treat ~100 ms controller speed as the ~10 ms core wheel sample"
+  ],
+  "state_timeouts_pi": {
+    "wheel_stale_ms": 50,
+    "wheel_lost_ms": 1000,
+    "imu_lost_ms": 50
+  },
+  "encoder_configuration": {
+    "model": "MT6701 I2C motor-mounted",
+    "counts_per_motor_rev": 16384,
+    "motor_revs_per_wheel_rev": 8.27,
+    "nominal_wheel_diameter_m": 0.065,
+    "forward_sign": -1
+  },
+  "not_finalized_here": [
+    "Pi-to-ESP command/receipt/fault policy",
+    "emergency flags and recovery",
+    "acceptance of type-14 diagnostics and later timing v2",
+    "physical IMU axes and loaded wheel rollout"
+  ]
+}
