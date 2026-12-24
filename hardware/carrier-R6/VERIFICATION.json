@@ -1,0 +1,29 @@
+{
+  "revision": 6,
+  "baseline": "R4 two-resistor version",
+  "board_mm": [
+    68,
+    63
+  ],
+  "ERC_violations": 0,
+  "DRC_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "resistors": [
+    "R1",
+    "R2"
+  ],
+  "new_connector": "J6 KF128-5.0-2P",
+  "J6_pin_1": "GND",
+  "J6_pin_2": "GND",
+  "terminal_pitch_mm": 5.0,
+  "terminal_drill_mm": 1.4,
+  "terminal_body_mm": [
+    10,
+    10.5
+  ],
+  "vias": 0,
+  "jumpers": 0,
+  "firmware": "byte-identical to R4; no software changes needed",
+  "physical_fit_and_powered_operation": "not tested"
+}

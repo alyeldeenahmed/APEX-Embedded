@@ -1,0 +1,7 @@
+﻿Reference,Quantity,Specification
+R1/R2,2,4.7k optional encoder pull-ups; 10.16mm lead pitch; same as R4
+J1/J3/J4/J5,4,"XH 2-pin, 2.50mm pitch"
+J2,1,"XH 4-pin, 2.50mm pitch"
+J6,1,"KF128-5.0-2P, 5.00mm pitch; 1.40mm drills; body 10x10.5mm; both pins GND"
+U1 sockets,2,Female 1x22 2.54mm; 25.40mm between rows
+H1-H4,4,M2 mounting hardware; 2.20mm board holes

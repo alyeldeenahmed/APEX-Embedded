@@ -1,0 +1,81 @@
+APEX COMPACT SINGLE-SIDED ESP CARRIER - REVISION 6
+
+SIZE: 68 x 63 mm (6.8 x 6.3 cm), bottom copper only.
+Four 2.2 mm mounting holes for M2 hardware, 3 mm from adjacent edges.
+Hole rectangle: 62 x 57 mm centre-to-centre. Use insulating standoffs.
+ESP module is shifted right so its body outline fits inside the carrier.
+Header row spacing 25.40 mm; 22 pins per row, 2.54 mm pitch.
+JST footprints are from the supplied project: 2.50 mm pitch.
+
+ENCODER CONNECTION IS SPLIT INTO TWO 2-PIN CONNECTORS:
+J1 POWER: pin1=3V3; pin2=GND.
+J5 I2C:   pin1=SCL (GPIO4); pin2=SDA (GPIO5).
+MT6701 ANALOG/PWM remains unused. Respect printed terminal labels.
+
+OTHER CONNECTORS:
+J2 IMU 4-pin: 1=3V3, 2=GND, 3=SCL GPIO16, 4=SDA GPIO15.
+J3 actuator signals: 1=servo GPIO6, 2=ESC GPIO7.
+J4 IMU extra: 1=INT GPIO17, 2=AD0 tied to GND (0x68).
+The IMU J2 and INT/AD0 J4 headers are rotated. In the component-side
+assembly view with antenna LEFT and USB RIGHT, J2 pin1 is RIGHT and
+J4 pin1 (INT) is RIGHT. The encoder J1/J5 pin1 is LEFT.
+Use pad numbers, housing orientation and printed labels, not wire colours.
+
+COMPONENTS:
+Complete ESP32-S3 DevKitC-1 N16R8 on two female 1x22 2.54mm sockets.
+One 4-pin XH connector; FOUR 2-pin XH connectors.
+J6: one KF128-5.0-2P screw terminal, 5.00mm pitch, 1.40mm drills.
+Body footprint: 10.00 x 10.50mm; nominal height 14.10mm.
+BOTH J6 terminals connect to ESP GND; neither is a positive supply.
+Use J6 for external common SIGNAL ground. High-current motor / servo
+power returns must remain in external power wiring, not this carrier.
+This revision uses the R4 two-resistor baseline: R1/R2 only.
+None of the R5 extra resistors or capacitors are included.
+R1/R2: optional 4.7k encoder pull-ups; 10.16 mm resistor lead spacing.
+Leave optional resistors unpopulated if suitable pull-ups are already on
+the encoder module. The IMU module must have suitable 3.3V pull-ups.
+Power ESP through COM USB only. Sensor VCC is 3.3V, never battery/5V/6V.
+J3 is SIGNALS ONLY. Servo/ESC power and common ground are wired separately.
+
+OPEN IN KICAD:
+Extract the complete ZIP. Open APEX_ESP_Carrier.kicad_pro, then PCB Editor.
+Keep local libraries and tables beside the project.
+
+PRINTING:
+Copper_1to1_top_view.pdf is the pattern for ordinary FACE-DOWN TONER
+TRANSFER onto BOTTOM copper. Do not add a second mirror in the printer.
+Copper_1to1_bottom_view.pdf is the mirrored direct copper-side view.
+For UV film select orientation appropriate to the contact method.
+Print 100% / Actual Size; disable Fit to Page. The board outline must
+measure 68 x 63 mm. First paper-fit your actual ESP and connector parts.
+The reference project supplies footprint dimensions; the assembled fit
+has not been physically tested here.
+
+MANUFACTURING:
+manufacturing/ includes B.Cu Gerber, bottom solder mask, top silkscreen,
+board outline and Excellon drill / drill map. Request ONE copper side.
+No vias, top tracks or wire links. Main tracks are 0.40 mm, design
+clearance is 0.20 mm; ground fill minimum width is 0.25 mm. Confirm the
+lab can reproduce these features. Single-sided lab assembly solders all
+component leads from below and does not rely on through-hole plating.
+Inspect continuity and isolation before powering the assembly.
+
+FIRMWARE:
+Use included firmware/laptop_manual/laptop_manual.ino with its headers.
+Encoder SDA/SCL=5/4; IMU SDA/SCL/INT=15/16/17; servo=6; ESC=7.
+GPIO19 is unused. Firmware and binary Pi protocol are unchanged from the
+PCB-optimized V11 package. Earlier old-map/opposite-header builds differ.
+Compilation previously passed on Arduino ESP32 core 3.3.0.
+V11 retains manual STOP behavior; motor power stays disconnected for
+sensor and USB commissioning. No hardware upload or operation was done.
+
+CHECKS:
+ERC=0; DRC=0; unconnected=0; schematic/PCB parity=0.
+All netlist nodes checked against PCB. J6.1=J6.2=ESP GND.
+Only R1/R2 remain; no capacitors added. See VERIFICATION.json.
+Firmware is byte-identical to the R4 matching GPIO build.
+Physical fit and powered operation are not tested.
+Use only the R6 fabrication files; do not mix revisions.
+
+KF128 mechanical reference, page 2:
+https://handsontec.com/dataspecs/connector/Terminal%20Block-5mm%20KF128%20Green.pdf

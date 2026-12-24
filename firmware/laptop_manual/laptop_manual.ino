@@ -42,10 +42,10 @@ void applyOutputs(uint64_t now) {
   if(carEndpoint->armed()) {
     const float angle=carEndpoint->steering;
     servoPulse=steeringPulse(angle);
-    good=pulse(vehicle_config::servo,servoPulse);if(good)lastServoWrite=now;
-  } else { good=ledcWrite(vehicle_config::servo,0);servoPulse=0;lastServoWrite=0; }
+    good=pulse(5,servoPulse);if(good)lastServoWrite=now;
+  } else { good=ledcWrite(5,0);servoPulse=0;lastServoWrite=0; }
   const float motorPulse=carEndpoint->armed()?carEndpoint->motor.pulse:1500;
-  const bool motorGood=pulse(vehicle_config::esc,motorPulse);if(motorGood)lastMotorPulse=motorPulse;
+  const bool motorGood=pulse(4,motorPulse);if(motorGood)lastMotorPulse=motorPulse;
   good=motorGood && good;
   if(!good) { carEndpoint->motor.fault="PWM_WRITE";carEndpoint->motor.state="PWM_WRITE_HOLD";outputsReady=false; }
 
@@ -109,12 +109,12 @@ void reportPair(uint64_t now) {
   ++sequence;
 }
 void setup() {
-  pinMode(vehicle_config::esc,OUTPUT);digitalWrite(vehicle_config::esc,LOW);pinMode(vehicle_config::servo,OUTPUT);digitalWrite(vehicle_config::servo,LOW);
+  pinMode(4,OUTPUT);digitalWrite(4,LOW);pinMode(5,OUTPUT);digitalWrite(5,LOW);
   Serial.setTxBufferSize(4096);Serial.begin(921600);esp_log_level_set("i2c.master",ESP_LOG_NONE);
   static integrated::Endpoint instance(esp_random());carEndpoint=&instance;
-  const bool motorAttached=ledcAttach(vehicle_config::esc,50,14),servoAttached=ledcAttach(vehicle_config::servo,50,14);
+  const bool motorAttached=ledcAttach(4,50,14),servoAttached=ledcAttach(5,50,14);
   outputsReady=motorAttached && servoAttached;
-  if(motorAttached)pulse(vehicle_config::esc,1500);if(servoAttached)ledcWrite(vehicle_config::servo,0);
+  if(motorAttached)pulse(4,1500);if(servoAttached)ledcWrite(5,0);
   encoder.begin();imu_board::begin();
   uint64_t now=uint64_t(esp_timer_get_time());nextData=nextStatus=nextSync=nextTick=lastTick=now;
 }

@@ -5,8 +5,8 @@ are complete. Preserve raw files and test conditions for each physical result.
 
 | Item | Evidence currently available | Status / required next evidence |
 |---|---|---|
-| Python host regression | 78 tests passed in this update session | PASS for current local tree; CI is separate |
-| V11 opposite-header ESP compile | ESP32 core 3.3.0; 386755 flash bytes; 24404 static RAM bytes | PASS, compile only |
+| Python host regression | 83 tests passed in this update session | PASS for current local tree; CI is separate |
+| Original V11 ESP compile | ESP32 core 3.3.0; 386755 flash bytes; 24404 static RAM bytes | PASS, compile only |
 | Other ESP profiles | Historical CI/build records and workflow matrix | Latest push must obtain its own CI result |
 | C++ model/protocol tests | Historical checks plus CI validation scripts | Rerun on the published revision; do not infer from Python results |
 | Offline Pi decoder fixture | Simulated fixture, one matched pair, CRC/header errors 0 | PASS for fixture; not physical data |

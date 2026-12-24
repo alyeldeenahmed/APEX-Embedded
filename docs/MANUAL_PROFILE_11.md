@@ -1,4 +1,4 @@
-> Current V11 GPIO revision: encoder SDA/SCL 1/2; IMU SDA/SCL/INT 39/40/21; ESC 41; servo 42. See V11_OPPOSITE_HEADER.txt. Older ZIPs keep their previous pins.
+> Current default: ORIGINAL V11. Encoder SDA/SCL 10/11; IMU SDA/SCL/INT 8/9/7; ESC 4; servo 5. Opposite-header and R6 are separate wiring variants.
 
 # Explicit manual laptop profile 11
 

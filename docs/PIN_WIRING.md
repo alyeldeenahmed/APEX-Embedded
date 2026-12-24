@@ -1,4 +1,4 @@
-> Historical / separate-profile reference. Current manual V11 uses the opposite-header map in [the project record](PROJECT_RECORD.md). Do not use the older pins below for current V11.
+> Historical wiring proposal. The current original V11 uses encoder SDA/SCL 10/11, MPU SDA/SCL/INT 8/9/7, ESC 4, servo 5. The W1 table below is superseded and must not be combined with V11. See the full report for all pin variants.
 
 # TT-02 integration wiring
 

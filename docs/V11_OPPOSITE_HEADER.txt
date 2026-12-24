@@ -1,5 +1,10 @@
 APEX V11 - OPPOSITE HEADER PIN REVISION
 
+HISTORICAL / ALTERNATIVE WIRING REFERENCE ONLY.
+The current repository default is ORIGINAL V11 (10/11, 8/9/7, 4/5).
+It does NOT contain the opposite-header pins below. Rebuild a separately
+labelled variant before using this alternative harness.
+
 Use this package only after rewiring to the NEW map below.
 Viewed component side, antenna up and USB sockets down: all signal GPIOs
 are on the RIGHT header. 3V3 power stays on the LEFT header.

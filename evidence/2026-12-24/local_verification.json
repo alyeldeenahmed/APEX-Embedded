@@ -1,0 +1,17 @@
+{
+  "scope": "Original V11 firmware baseline with current host tools and evidence selector",
+  "python_unittest": {
+    "status": "PASS",
+    "count": 83,
+    "log": "python_tests.txt"
+  },
+  "original_v11_compile": {
+    "status": "PASS",
+    "esp32_core": "3.3.0",
+    "flash_bytes": 386755,
+    "static_ram_bytes": 24404,
+    "scope": "compile only; no hardware exercised"
+  },
+  "cpp_and_ten_profile_builds": "GitHub Actions on the published source revision; not inferred from Python results",
+  "hardware_tested_this_update": false
+}

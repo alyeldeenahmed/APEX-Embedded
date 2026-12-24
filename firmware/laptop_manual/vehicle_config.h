@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 namespace vehicle_config {
-constexpr int encoder_scl=2,encoder_sda=1,servo=42,esc=41;
+constexpr int encoder_scl=11,encoder_sda=10,servo=5,esc=4;
 constexpr uint8_t encoder_address=0x06;
 constexpr uint64_t max_sample_gap_us=1000;
 constexpr uint32_t encoder_bus_hz=400000,encoder_poll_us=400;

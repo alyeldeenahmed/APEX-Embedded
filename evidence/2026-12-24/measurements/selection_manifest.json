@@ -1,0 +1,374 @@
+{
+  "schema": "apex.selected_fault_free_readings.v1",
+  "raw_captures_modified": false,
+  "filter": "Active fault NONE; IMU ready/fresh; finite valid speed; source age <=250ms; coverage 80..100.1%; zero I2C/IMU/parser/TX counters; one second without warning/counter change; advancing source time.",
+  "timing_history": "The cumulative timing-gap count can be nonzero before the selected interval. It is preserved in the CSV. Any change starts a new one-second exclusion. These are fault-free selected readings, not a claim that an entire raw run had no faults.",
+  "plotting": "Do not connect points across source_file/boot/segment boundaries. No interpolation or fabricated replacement readings.",
+  "units": "Speed: nominal encoder-derived wheel m/s and km/h. Acceleration: filtered encoder-derived m/s2. Steering: commanded equivalent road-wheel rad. PWM: reported software us.",
+  "version_policy": "Preserve the profile recorded in each capture. Profiles 9 and 10 are not V11 hardware validation.",
+  "sources": [
+    {
+      "file": "integrated_20261206_011352_496420.jsonl",
+      "sha256": "f1a69096d30d21882f5801da86785082b2b716ff2996a870284b6537ea38d158",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 200,
+      "retained_records": 108,
+      "excluded_records": 92,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011456_123237.jsonl",
+      "sha256": "1c19fb2e3d4610b54e9abc078bcd1123dc4a6ef92296407fdc3e138b2230215f",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 72,
+      "retained_records": 7,
+      "excluded_records": 65,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011523_196690.jsonl",
+      "sha256": "a3c2866714f732a18683eacbcdf4eec581001e6b49a0261e91739e241539a08a",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 50,
+      "retained_records": 2,
+      "excluded_records": 48,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011621_702018.jsonl",
+      "sha256": "2a75f8ad71a92bea4c7c39307661e4fc233cd9427056e1d34d07ade731594657",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 52,
+      "retained_records": 0,
+      "excluded_records": 52,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011652_176409.jsonl",
+      "sha256": "96c7bcb09ba235ced18bc39a2f7908c8b218ca71257a3701d1802b29724a8e3f",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 271,
+      "retained_records": 14,
+      "excluded_records": 257,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011738_477651.jsonl",
+      "sha256": "36c450fd72f68c6e6d2f9743325758e6c680d979ee899ca0bb9a8920241f9e5f",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 177,
+      "retained_records": 81,
+      "excluded_records": 96,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_011830_977551.jsonl",
+      "sha256": "7aa62a23dc3142931d79ca7218dc3ce638afb6b9c8c4b758fbcdaf665bc0f9e6",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 46,
+      "retained_records": 0,
+      "excluded_records": 46,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_012100_573480.jsonl",
+      "sha256": "3f891feea6a58852a539e59b005746caa870c6e1588e7fb3335a7ce541d530fe",
+      "malformed_lines": 0,
+      "profiles": [
+        9
+      ],
+      "total_diagnostic_records": 45,
+      "retained_records": 0,
+      "excluded_records": 45,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261206_014625_598153.jsonl",
+      "sha256": "7e79b5e28f4ea4195f41c92bc4f2cdb2c7bea92e5fa4324af703781476c42d72",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 1226,
+      "retained_records": 1051,
+      "excluded_records": 175,
+      "timing_gaps_at_capture_start": 1
+    },
+    {
+      "file": "integrated_20261206_014949_260433.jsonl",
+      "sha256": "c905f7f5febccc02674f751f5ce799f0841825ffd2072de303f19edac453aea8",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 2027,
+      "retained_records": 1752,
+      "excluded_records": 275,
+      "timing_gaps_at_capture_start": 1
+    },
+    {
+      "file": "integrated_20261206_015822_208134.jsonl",
+      "sha256": "515797d6d5a19a4454f6db159b1e8ad695d60efb4c7198c5bd1bacc7b1683487",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 1379,
+      "retained_records": 1148,
+      "excluded_records": 231,
+      "timing_gaps_at_capture_start": 1
+    },
+    {
+      "file": "integrated_20261208_202227_284893.jsonl",
+      "sha256": "2eaf97a11bbbc78499d28b8b7f3663938932bb7bf31bd394dc6f1f68cf130f75",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 1920,
+      "retained_records": 1892,
+      "excluded_records": 28,
+      "timing_gaps_at_capture_start": 1
+    },
+    {
+      "file": "integrated_20261208_204908_161295.jsonl",
+      "sha256": "4ddd9838bf4ae761580f0aedcc09df3a2259323291fc9b1f43d6c9ecf9dadefb",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 1290,
+      "retained_records": 1015,
+      "excluded_records": 275,
+      "timing_gaps_at_capture_start": 1
+    },
+    {
+      "file": "integrated_20261224_184023_041827.jsonl",
+      "sha256": "b669918e6539e45c4006601ddf2c77f06d19079c3640c2c4ef5fa8e0d899fda9",
+      "malformed_lines": 0,
+      "profiles": [
+        10
+      ],
+      "total_diagnostic_records": 257,
+      "retained_records": 0,
+      "excluded_records": 257,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261208_211911_130145.jsonl",
+      "sha256": "d97b111cb48c77c7fa50fbeba32f74cab4d6f039ca27a127f434e9a44a285b1d",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 300,
+      "retained_records": 92,
+      "excluded_records": 208,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261222_194746_530358.jsonl",
+      "sha256": "74799ae7eb63b175a155dda9b4df0239d9951595691cb7979d37a7754417c544",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 416,
+      "retained_records": 0,
+      "excluded_records": 416,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261222_194832_515825.jsonl",
+      "sha256": "fc17598ef4febf2ab2cfcdb0abc2f08c4839012f500a58f91b3f08cdd8caba18",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 280,
+      "retained_records": 0,
+      "excluded_records": 280,
+      "timing_gaps_at_capture_start": 19
+    },
+    {
+      "file": "integrated_20261222_194919_917634.jsonl",
+      "sha256": "6275dccacd9c71fba4bf9a8df6d091a64a0fcd3308e6577bdfd3d614403fe9dd",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 2001,
+      "retained_records": 0,
+      "excluded_records": 2001,
+      "timing_gaps_at_capture_start": 19
+    },
+    {
+      "file": "integrated_20261222_195616_801310.jsonl",
+      "sha256": "bb4cb90234761b44060b0cf75b38cd7463df35b2d91c85720cb84aac01ceefc1",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 279,
+      "retained_records": 0,
+      "excluded_records": 279,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261222_195829_860369.jsonl",
+      "sha256": "35800baef215268d244a0abfb7362e3fd0637eedf3f24fa5c6ae1d138708f825",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 156,
+      "retained_records": 0,
+      "excluded_records": 156,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261222_200215_603243.jsonl",
+      "sha256": "69a8549e7c9fe2f816af44562d70fefd9f7b087a3b51f3cadc9dcca24dd48271",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 118,
+      "retained_records": 0,
+      "excluded_records": 118,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_182257_094613.jsonl",
+      "sha256": "771a0d593dd75c451e2d0eb792575c3f89b0ba81dc992b71baaac23aa340e149",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 138,
+      "retained_records": 0,
+      "excluded_records": 138,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_182441_638417.jsonl",
+      "sha256": "eff829a08dcfe7c838ed9569f883d0ba1aa5f282670cdc575f3dbbe35d2c0caa",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 965,
+      "retained_records": 0,
+      "excluded_records": 965,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_183530_580502.jsonl",
+      "sha256": "f29774c6a618417b7051166ad07f9144b781a2dcf4284ae313b9c8d312619483",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 449,
+      "retained_records": 0,
+      "excluded_records": 449,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_142041_539609.jsonl",
+      "sha256": "97b9f1d843aad64195c92d33678d9847bf2713669c0f8e4308166b2b3bef01d6",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 565,
+      "retained_records": 0,
+      "excluded_records": 565,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_142315_692009.jsonl",
+      "sha256": "02becaa9c451b728b379a03edab013bf9500da860a0c02d5765b4bba46865b61",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 420,
+      "retained_records": 0,
+      "excluded_records": 420,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_142832_067243.jsonl",
+      "sha256": "ef7c162f6f2b8b66d7c07e4f32b03dbe0d389bc5779035f78d62c8e81e6f22a3",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 735,
+      "retained_records": 0,
+      "excluded_records": 735,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_143039_461581.jsonl",
+      "sha256": "fd9852d945c571f2c3e9bd6b5de72f265f3e9a5c3bdfd9d0e972f9d9d76f9629",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 150,
+      "retained_records": 0,
+      "excluded_records": 150,
+      "timing_gaps_at_capture_start": 28
+    },
+    {
+      "file": "integrated_20261224_170830_493448.jsonl",
+      "sha256": "a68a38aec1333e39953b436e44e1435daec8f9864aa99108645d92cfe332b53e",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 345,
+      "retained_records": 0,
+      "excluded_records": 345,
+      "timing_gaps_at_capture_start": 0
+    },
+    {
+      "file": "integrated_20261224_170909_510806.jsonl",
+      "sha256": "0165be90cbdd3e1a5173ca4eae7a926bd5a449336ecf284bb8b7e6d705a8b87b",
+      "malformed_lines": 0,
+      "profiles": [
+        11
+      ],
+      "total_diagnostic_records": 192,
+      "retained_records": 0,
+      "excluded_records": 192,
+      "timing_gaps_at_capture_start": 0
+    }
+  ],
+  "retained_records": 7162,
+  "moving_definition": "armed and abs(speed_mps)>0.05",
+  "moving_records": 4643
+}

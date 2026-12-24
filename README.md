@@ -4,7 +4,9 @@
 
 Start with the [project architecture, components, measurements and current wiring](docs/PROJECT_RECORD.md), [verification register](docs/PROJECT_VERIFICATION.md), and [remaining work](docs/PROJECT_REMAINING_WORK.md).
 
-Current laptop firmware is **manual V11 with opposite-header pins**: encoder SDA/SCL **1/2**, IMU SDA/SCL/INT **39/40/21**, ESC **41**, servo **42**. Upload `firmware/laptop_manual/laptop_manual.ino`; follow [rewiring instructions](docs/V11_OPPOSITE_HEADER.txt). The Pi decoder wire format is unchanged.
+Current default laptop firmware is **original manual V11**: encoder SDA/SCL **10/11**, IMU SDA/SCL/INT **8/9/7**, ESC **4**, servo **5**. Its firmware files match the original archive byte for byte. The opposite-header (1/2, 39/40/21, 41/42) and R6 PCB variants have different pins; do not mix them. The Pi decoder wire format is unchanged.
+
+[Full embedded technical report (PDF)](docs/reports/APEX_Embedded_Full_Technical_Report.pdf) · [Editable report](docs/reports/APEX_Embedded_Full_Technical_Report.md) · [Selected clean evidence](evidence/2026-12-24/README.md). Actual moving data are labelled by recorded profile; they are not attributed to V11. Fresh full-source C++ and ten-profile compile results are in [GitHub Actions](https://github.com/alyeldeenahmed/APEX-Embedded/actions).
 
 The owner reports successful Pi reception. Sensor reliability is still open: the latest screenshot showed IMU bus faults and increasing encoder read errors. V11 has manual STOP behavior and is not an approved autonomous safety configuration. Other firmware profiles keep their own pins and policies.
 

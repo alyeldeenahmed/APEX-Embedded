@@ -1,0 +1,35 @@
+{
+  "baseline_archive": "APEX_Laptop_Manual_Test_V11.zip",
+  "archive_sha256": "3b6a25e9ad1f1c75a91aa5b4c63494087edb4c01e65bf772df05d295b19b3906",
+  "firmware_files": {
+    "acceleration_control.h": "c5d55ddad1cc160f7cf9d31cb9b07fbe0144aeb2a2f672a92b453c5f44b09551",
+    "acceleration_estimate.h": "11f4cc3efcbb93819311daa361409fa0bdd4f951e911234ed349665ed5778eb9",
+    "command_protocol.h": "e6171188be9baca8b7081dd7a8752d3607b502c4a6e0a68d4b217e40cb5bfdfa",
+    "encoder_math.h": "03c4b304fdb4fef0baf5a6d0a9b39dcd6e750bbca8e5be21cc5f573af2b68aea",
+    "imu_config.h": "ef2854ce547c8215bf7da64f6e62592f3ab4d07dafc8b8afa07054b84347cdb3",
+    "integrated_endpoint.h": "d3db78f7a737b89d7e308d0866f101b49a75d6996675c7e123301eb2c03aa0e3",
+    "integration_config.h": "26c4d18712f3fff98f92eae9a35f278ea0c164670f8dfd75f959d3f2a01ce11a",
+    "laptop_manual.ino": "a51e2f915f9dc803534de9f0c61022939076ab4144769199474d6583f840056f",
+    "motor_encoder.h": "bfefde6addc90ff218b7552bb78c0250e40a746da8faee13d155d4235981454b",
+    "mpu6050.h": "57acb52440e90faa5d82a3cffef52fbef89ccc211444273f8c835179387cfbd8",
+    "mpu6050_esp32.h": "c7795a6bf50225076e8bb54b60f3f911905f0522d118752952ff534377744b1b",
+    "mt6701_core.h": "ac1da336c6cb8fe554b9f0d706d5766408bccb6c4b29ad08d4bf4bae65d603d7",
+    "packet.h": "6405d44ade9eae1c79f7bfaada6d48310940d6f3dbf669281c9ada4bbb78e159",
+    "receipt_watchdog.h": "40405463fa9c3b24dc360319b8a85fad94eb4a8dffa5949b3689bb5fee50c9ca",
+    "segment_speed_window.h": "bf4982c5f1a4e121db75475b19db53440268afaa016a27c050965d06a775f446",
+    "steering_pwm.h": "3e85baf2b9c69c15f9399ad44c17022b0b0381f6ea2169413080d90551aa1f3b",
+    "vehicle_config.h": "dd3d98fe5646ea7d55b05c7d288b8e395f011d889af14e1be331e659464c1acf",
+    "vehicle_core.h": "f0a1dbbe59ba0f3415e3fb05e56086f769e883308fe8ea0ae57bb590bd253a9d",
+    "wheel_health.h": "34a546b2f8b046db6e5a5afc189f3a109c382ad7a73d90e7f4234b5c2d35cc3d"
+  },
+  "pin_map": {
+    "encoder_sda": 10,
+    "encoder_scl": 11,
+    "imu_sda": 8,
+    "imu_scl": 9,
+    "imu_int": 7,
+    "esc": 4,
+    "servo": 5
+  },
+  "restoration": "All laptop_manual sketch/header bytes match the original V11 package. Other firmware profiles are separate."
+}

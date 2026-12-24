@@ -1,6 +1,8 @@
+> Current documentation release restores ORIGINAL V11 pins: encoder 10/11, MPU 8/9/7, ESC 4, servo 5. Opposite-header and R6 mappings below are historical/alternative configurations. See the [full report](reports/APEX_Embedded_Full_Technical_Report.md) for the version and evidence register.
+
 # APEX Embedded project record
 
-Documentation baseline: GPIO revision delivered after the December 2026 Pi decoder tests.
+Documentation baseline: original V11 restored for this report release. Separate wiring variants remain documented.
 This is the living engineering record. Historical reports remain available, but
 their pins, hardware choices and validation status can differ from this baseline.
 
@@ -58,14 +60,14 @@ unambiguous angle history cannot be repaired by inventing movement through a gap
 The controller uses a longer observed-speed window for smoother feedback than
 the short core telemetry window. Filtering adds delay and is recorded separately.
 
-## 4. Current V11 wiring: opposite header
+## 4. Original V11 and separate opposite-header wiring
 
-This map applies to `firmware/laptop_manual` only. Other firmware profiles retain
-their own configuration. Do not combine pin maps from different profiles.
-View the component side with the antenna up and USB sockets down. The selected
-signal pins are on the right header. Numbers are printed GPIO labels.
+The ORIGINAL column applies to the current `firmware/laptop_manual` baseline.
+The opposite-header column describes the alternative previously tested with loose
+wires. R6 has a third map in the full report. Do not combine maps. Numbers are
+printed GPIO labels.
 
-| Function | Old V11 GPIO | Current V11 GPIO |
+| Function | Original V11 - current default | Opposite-header variant |
 |---|---:|---:|
 | Encoder SDA | 10 | 1 |
 | Encoder SCL | 11 | 2 |
@@ -227,8 +229,8 @@ positions in one shared geometry file for Perception.
 
 See [evidence and open tests](PROJECT_VERIFICATION.md) and
 [remaining work and team decisions](PROJECT_REMAINING_WORK.md).
-The current opposite-header V11 sketch compiled on the installed ESP32 3.3.0
-core. All 78 Python tests passed during this documentation/update session.
+The original V11 sketch compiled on the installed ESP32 3.3.0
+core. All 83 Python tests passed during this documentation/update session.
 No hardware was flashed or operated while preparing these changes.
 
 The next physical priority is a disarmed, motor-unpowered sensor reliability

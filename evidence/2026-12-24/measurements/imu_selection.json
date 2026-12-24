@@ -1,0 +1,71 @@
+{
+  "filter": "Ready, fault=0, present=valid=1, calibrating=0, generation=1, recoveries=0, all read/config/no-data/clipped/late/ambiguous/missed-edge/TX counters zero, source advances, age <=5ms. Only pre-recovery intervals retained. Raw SI, no bias subtraction.",
+  "sources": [
+    {
+      "source_file": "20261113_172229_699052/stationary.csv",
+      "source_sha256": "bb974fa49bbd0219eb5a79832806d22ca9c5967240021dfe22a8f0ca1efa0076",
+      "selected": 2564,
+      "source_span_s": 25.630764,
+      "axes": {
+        "ax": {
+          "mean": 0.7163588931357254,
+          "stddev": 0.01476766528780167
+        },
+        "ay": {
+          "mean": -0.5474326817472699,
+          "stddev": 0.012939007858881389
+        },
+        "az": {
+          "mean": 10.248553981279251,
+          "stddev": 0.01967524818617639
+        },
+        "gx": {
+          "mean": -0.0628435027301092,
+          "stddev": 0.0007179969464051694
+        },
+        "gy": {
+          "mean": -0.026721441107644305,
+          "stddev": 0.000824544750322043
+        },
+        "gz": {
+          "mean": -0.016069625195007802,
+          "stddev": 0.0007661823489826117
+        }
+      },
+      "mean_accel_norm": 10.288153282743966
+    },
+    {
+      "source_file": "20261113_173017_592821/stationary.csv",
+      "source_sha256": "37b67dcef3576ffad9617f4dd8367dd790d7f36040d97a2812337c1dd77cf869",
+      "selected": 4016,
+      "source_span_s": 40.150533,
+      "axes": {
+        "ax": {
+          "mean": 0.8025693578187251,
+          "stddev": 0.014439198746103799
+        },
+        "ay": {
+          "mean": -0.5755428782370517,
+          "stddev": 0.01330494691083597
+        },
+        "az": {
+          "mean": 10.244958017928287,
+          "stddev": 0.01947397929893212
+        },
+        "gx": {
+          "mean": -0.06290878635458168,
+          "stddev": 0.0007211402606780277
+        },
+        "gy": {
+          "mean": -0.026672351344621516,
+          "stddev": 0.0008597648596318377
+        },
+        "gz": {
+          "mean": -0.016083326693227092,
+          "stddev": 0.0007652626582423975
+        }
+      },
+      "mean_accel_norm": 10.292469057686645
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-> Historical / separate-profile reference. Current manual V11 uses the opposite-header map in [the project record](docs/PROJECT_RECORD.md). Do not use the older pins below for current V11.
+> Separate profile/policy reference. Current manual V11 restores the ORIGINAL map (encoder 10/11, MPU 8/9/7, ESC 4, servo 5). The receipt test below is for integrated mode, not manual V11. See LAPTOP_START_HERE.md for manual commands.
 
 # APEX ESP32–Pi integration · 28 November 2026
 
