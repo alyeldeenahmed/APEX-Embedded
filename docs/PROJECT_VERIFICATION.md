@@ -7,11 +7,11 @@ are complete. Preserve raw files and test conditions for each physical result.
 |---|---|---|
 | Python host regression | 83 tests passed in this update session | PASS for current local tree; CI is separate |
 | Original V11 ESP compile | ESP32 core 3.3.0; 386755 flash bytes; 24404 static RAM bytes | PASS, compile only |
-| Other ESP profiles | Historical CI/build records and workflow matrix | Latest push must obtain its own CI result |
-| C++ model/protocol tests | Historical checks plus CI validation scripts | Rerun on the published revision; do not infer from Python results |
+| Other ESP profiles | All ten builds PASS in Actions run 51642325900, software revision 1ff01316b26481da3f7b7d76eafbbdb40bd192db | Permanent receipt in dated evidence; subsequent publication is checked independently |
+| C++ model/protocol tests | Six suites plus cross-language packets and Pi receipt round-trip PASS in the same run | Fresh CI evidence, not inferred from Python results |
 | Offline Pi decoder fixture | Simulated fixture, one matched pair, CRC/header errors 0 | PASS for fixture; not physical data |
 | Actual Pi reception | Owner reports test complete and messages readable | Reported success; attach JSONL, summary, Pi OS and firmware/pin revision |
-| IMU stationary readings | Pasted 10/60-second summaries; raw SI values and bias/noise statistics | Data acquired; recurring recovery/bus faults prevent reliability sign-off |
+| IMU stationary readings | Two selected clean pre-recovery CSV subsets and recomputed raw SI statistics in dated evidence | Data acquired; whole-run and final-installation reliability remain open |
 | IMU configuration | +/-4 g, +/-1000 deg/s, DLPF 3 in source | Implemented; confirm runtime register checks and axes after assembly |
 | IMU installed axes | Earlier direction test accepted provisionally; axes-confirmed remains false | Confirm actual final orientation and mapping |
 | Encoder read/rotation | ACK/count and running speed observations earlier | Latest screenshot has increasing I2C errors; unresolved |

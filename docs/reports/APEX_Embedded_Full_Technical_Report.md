@@ -16,7 +16,7 @@ Actual static steering measurements establish a centre at 1500 µs and accepted 
 
 The filtered diagnostic dataset contains **7,162 selected readings**, including **4,643 moving readings**. The recorded profiles are 9, 10 and 11. The moving observations come from profiles 9/10; the 92 selected V11 readings are stationary. The report therefore does not claim that the supplied recordings prove V11 driving performance. Clean stationary MPU records provide bias/noise observations while retaining gravity and gyro bias in the transmitted data.
 
-Current local Python regression tests pass. Original V11 compiles for ESP32-S3 N16R8. The repository workflow independently checks the C++ models, packet compatibility and ten ESP build configurations on the published revision. These are software checks. Encoder reliability after the latest assembly, installed IMU axes, ground-loaded acceleration tracking, actuator timing and Pi power qualification remain open.
+Current local Python regression tests pass. Original V11 compiles for ESP32-S3 N16R8. The fresh GitHub workflow also passed the C++ models, packet compatibility, receipt round-trip and all ten ESP build configurations. The tested revision and run are recorded in section 16 and the evidence directory. These are software checks. Encoder reliability after the latest assembly, installed IMU axes, ground-loaded acceleration tracking, actuator timing and Pi power qualification remain open.
 
 ## 2. Objectives and responsibilities
 
@@ -420,16 +420,16 @@ The repository default is `firmware/laptop_manual/laptop_manual.ino`, with all i
 |---|---|---|
 | Original baseline identity | Firmware SHA-256 manifest; byte-for-byte match to original archive | Source provenance |
 | Current local Python suite | **83 tests PASS**; stored test log | Host protocol, decoding, session, build-profile and evidence-selection regressions |
-| Original V11 ESP compile | **PASS**, core 3.3.0; 386,755 flash bytes; 24,404 static RAM bytes | Sketch builds for the selected target; no physical execution claim |
-| Host C++ and cross-language checks | Run in repository Actions on the published revision | MPU, vehicle, endpoint, MT6701, integrated and manual models; packet/receipt interoperability |
-| ESP build matrix | Ten build configurations in Actions | All selected firmware profiles compile with pinned core/options |
+| Original V11 ESP compile | **PASS** in fresh CI, core 3.3.0; 406,779 flash bytes; 24,396 static RAM bytes | Sketch builds for the selected target; no physical execution claim |
+| Host C++ and cross-language checks | **PASS**: six model suites, packet compatibility and Pi receipt round-trip | MPU, vehicle, endpoint, MT6701, integrated and manual models; packet/receipt interoperability |
+| ESP build matrix | **PASS**: all ten build configurations | All selected firmware profiles compile with pinned core/options |
 | R6 saved CAD checks | ERC 0, DRC 0, unconnected 0, parity 0 | Electrical/layout consistency of the saved design, not physical board approval |
 
 The ten build configurations are original manual V11, integrated profile 9, UART simulation, MPU acquisition, read-only encoder bench, IMU bench, vehicle, vehicle with outputs enabled behind calibration gates, proposed wheel diagnostics v2, and planned 200 Hz vehicle telemetry. Compile success of the optional 200 Hz/v2 variants does not mean operational approval.
 
 C++ tests check state transitions and numerical behavior against test models; host tests also exercise corruption, fragmented frames, duplicate/missing samples, boot identity and receipt behavior. Manual-mode regressions explicitly check persistent output without ACK/refresh, feedback-loss hold, steering continuity, attach behavior and explicit revoke. Tests distinguish this behavior from profile 9 instead of silently applying one policy to both.
 
-The local machine does not provide the C++ compiler used by CI; no fresh local C++ success is inferred from the Python results. The authoritative fresh full-source result is the Actions run for the published commit. Historical 74-test/older CI records are retained as historical records, not represented as the current result. [Repository Actions](https://github.com/alyeldeenahmed/APEX-Embedded/actions)
+The local machine does not provide the C++ compiler used by CI; no fresh local C++ success is inferred from the Python results. Fresh verification completed successfully for software revision `1ff01316b26481da3f7b7d76eafbbdb40bd192db`, [Actions run 51642325900](https://github.com/alyeldeenahmed/APEX-Embedded/actions/runs/51642325900). The permanent receipt is `evidence/2026-12-24/github_ci_result.json`. A later documentation/evidence release preserves the original firmware archive's line endings; the CI source had normalized line endings with the same code. The release workflow checks that published revision independently. The earlier local build used 386,755 flash bytes and 24,404 static RAM bytes; build size is environment-dependent and is not a firmware identity test. Historical 74-test/older CI records remain historical records, not the current result.
 
 ## 17. Handoff to Perception and Control
 
@@ -464,7 +464,7 @@ Joint decisions remain: command/status ROS relay through Perception's bridge; au
 | 9 | Record live Pi integration acceptance | Matching firmware/hash/map, Pi environment, raw capture, CRC/pair/freshness/jitter summary |
 | 10 | Measure whole-system endurance | Battery current/energy log with all peripherals; achieved runtime and cutoff margin |
 
-Work should proceed from reliable sensing and power to controlled actuator tests, then live Pi integration and loaded system validation. Keep original V11 as a named bench baseline; record every later GPIO/policy/controller change as a new revision. Publish only test results that can be tied to the code, configuration and conditions actually used.
+Proceed from reliable sensing and power to controlled actuator tests, live Pi integration and loaded validation. Preserve V11 as a named bench baseline. Record later GPIO/policy/controller changes and tie every result to its code, configuration and actual conditions.
 
 ## Appendix A. Parameter register
 
@@ -533,7 +533,7 @@ For a Pi decoder test, disconnect actuator power and use the COM/UART USB socket
 | E08 | Saved R6 KiCad source, ERC/DRC and manufacturing package | PCB design state; physical acceptance pending |
 | E09 | Supplied Control v0.1, Perception v0.1 and state v0.4 PDFs | Initial and revised interface inputs |
 | E10 | Perception Rev 2 replies and Control feedback supplied by owner | Decisions and unresolved integration boundaries |
-| E11 | Repository Actions for published source revision | Fresh C++ and ten-profile build evidence |
+| E11 | `github_ci_result.json` and linked Actions run | PASS: fresh C++, cross-language/receipt checks and all ten ESP builds |
 
 Reference files: `docs/ESP_TO_PI_TELEMETRY_V1.md`, `docs/CONTROL_PROTOCOL.md`, `docs/STATE_V04_REVIEW.md`, `docs/PERCEPTION_DECISIONS_2026_11_09.md`, `docs/PROJECT_VERIFICATION.md`, and the dated evidence directory. Older documents retain historical proposals; this report's version labels and remaining-work register govern the present documentation release.
 

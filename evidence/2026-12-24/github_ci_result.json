@@ -1,0 +1,108 @@
+{
+  "repository": "alyeldeenahmed/APEX-Embedded",
+  "tested_commit": "1ff01316b26481da3f7b7d76eafbbdb40bd192db",
+  "workflow_run": 51642325900,
+  "workflow_url": "https://github.com/alyeldeenahmed/APEX-Embedded/actions/runs/51642325900",
+  "conclusion": "success",
+  "hardware_tested": false,
+  "python_tests": {
+    "status": "PASS",
+    "count": 83
+  },
+  "cross_language_packets": "PASS",
+  "pi_receipt_roundtrip": "PASS",
+  "cpp_suites": [
+    {
+      "name": "mpu6050",
+      "compile": "PASS",
+      "execution": "PASS"
+    },
+    {
+      "name": "vehicle",
+      "compile": "PASS",
+      "execution": "PASS"
+    },
+    {
+      "name": "endpoint",
+      "compile": "PASS",
+      "execution": "PASS"
+    },
+    {
+      "name": "mt6701",
+      "compile": "PASS",
+      "execution": "PASS"
+    },
+    {
+      "name": "integrated",
+      "compile": "PASS",
+      "execution": "PASS"
+    },
+    {
+      "name": "laptop_manual",
+      "compile": "PASS",
+      "execution": "PASS"
+    }
+  ],
+  "esp_builds": [
+    {
+      "name": "laptop-manual",
+      "status": "PASS",
+      "flash_bytes": 406779,
+      "static_ram_bytes": 24396
+    },
+    {
+      "name": "integrated",
+      "status": "PASS"
+    },
+    {
+      "name": "simulation",
+      "status": "PASS"
+    },
+    {
+      "name": "imu",
+      "status": "PASS"
+    },
+    {
+      "name": "encoder-bench",
+      "status": "PASS"
+    },
+    {
+      "name": "imu-bench",
+      "status": "PASS"
+    },
+    {
+      "name": "vehicle",
+      "status": "PASS"
+    },
+    {
+      "name": "vehicle-outputs",
+      "status": "PASS"
+    },
+    {
+      "name": "vehicle-wheel-diagnostics-v2",
+      "status": "PASS"
+    },
+    {
+      "name": "vehicle-200hz",
+      "status": "PASS"
+    }
+  ],
+  "host_pass_log": [
+    "2026-12-24T18:18:18.3237322Z Python unit tests: PASS",
+    "2026-12-24T18:18:21.9749121Z C++/Python packet compatibility: PASS",
+    "2026-12-24T18:18:22.5449759Z Pi/ESP32 receipt round trip: PASS",
+    "2026-12-24T18:18:22.9622432Z mpu6050 compile: PASS",
+    "2026-12-24T18:18:22.9638254Z mpu6050 execution: PASS",
+    "2026-12-24T18:18:23.0820451Z vehicle compile: PASS",
+    "2026-12-24T18:18:23.0827762Z vehicle execution: PASS",
+    "2026-12-24T18:18:23.2164573Z endpoint compile: PASS",
+    "2026-12-24T18:18:23.2172474Z endpoint execution: PASS",
+    "2026-12-24T18:18:23.2696848Z mt6701 compile: PASS",
+    "2026-12-24T18:18:23.2707880Z mt6701 execution: PASS",
+    "2026-12-24T18:18:23.4655573Z integrated compile: PASS",
+    "2026-12-24T18:18:23.4693547Z integrated execution: PASS",
+    "2026-12-24T18:18:23.6767502Z laptop_manual compile: PASS",
+    "2026-12-24T18:18:23.6816468Z laptop_manual execution: PASS"
+  ],
+  "scope": "Software checked in the tested commit. That CI tree normalized source line endings; the archive-preserving release restores CRLF without logic changes and receives its own workflow check. This is not physical vehicle acceptance."
+}

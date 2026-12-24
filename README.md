@@ -8,6 +8,8 @@ Current default laptop firmware is **original manual V11**: encoder SDA/SCL **10
 
 [Full embedded technical report (PDF)](docs/reports/APEX_Embedded_Full_Technical_Report.pdf) · [Editable report](docs/reports/APEX_Embedded_Full_Technical_Report.md) · [Selected clean evidence](evidence/2026-12-24/README.md). Actual moving data are labelled by recorded profile; they are not attributed to V11. Fresh full-source C++ and ten-profile compile results are in [GitHub Actions](https://github.com/alyeldeenahmed/APEX-Embedded/actions).
 
+[Passing full-source verification](https://github.com/alyeldeenahmed/APEX-Embedded/actions/runs/51642325900): 83 Python tests, six C++ suites, packet/receipt compatibility and all ten ESP builds. The [permanent result receipt](evidence/2026-12-24/github_ci_result.json) identifies the exact software revision. Physical vehicle qualification remains open.
+
 The owner reports successful Pi reception. Sensor reliability is still open: the latest screenshot showed IMU bus faults and increasing encoder read errors. V11 has manual STOP behavior and is not an approved autonomous safety configuration. Other firmware profiles keep their own pins and policies.
 
 Use [the receive-only Pi decoder](pi_decoder_test.py) and [frame specification](docs/ESP_TO_PI_TELEMETRY_V1.md). Older milestone text below describes earlier configurations and must not override this current record.

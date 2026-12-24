@@ -1,11 +1,13 @@
 # Remaining project work and decisions
 
-## Immediate: sensor wiring revision
+## Immediate: choose one baseline, then establish sensor reliability
 
-- [x] Move V11 signal allocations to the opposite header; encoder GPIO1/2.
-- [x] Replace hardcoded actuator GPIOs with the configured ESC/servo pins.
-- [x] Compile the revised V11 and check pin consistency.
-- [ ] Upload the revised sketch after rewiring with power disconnected.
+- [x] Restore ORIGINAL V11 firmware byte for byte and publish source hashes.
+- [x] Record original, opposite-header and R6 pin maps separately in the full report.
+- [x] Compile original V11 and verify the current host suite.
+- [ ] Choose the intended final harness before any upload. The default is now
+      ORIGINAL V11: encoder 10/11, MPU 8/9/7, ESC 4, servo 5. Opposite-header and
+      R6 require separately labelled pin changes; do not combine their wiring.
 - [ ] Capture IMU only, encoder only and both together while disarmed.
 - [ ] Resolve repeated IMU bus faults and encoder read errors; verify pull-ups,
       soldering, power and scheduling without declaring the cause prematurely.
@@ -22,6 +24,9 @@
 - [ ] Measure IMU/LiDAR/axle positions and tyre loaded rollout.
 - [ ] Reassess runtime for purchased 5200 mAh battery using measured whole-car power;
       do not carry forward the earlier 7000-9000 mAh runtime estimate as a result.
+- [x] Document per-load planning power, 2S runtime scenarios, proposed AWG/mm²
+      conductors and ideal voltage-drop calculations. These are not measured
+      harness ampacity or a released fuse/regulator specification.
 
 ## Embedded actuator validation
 
