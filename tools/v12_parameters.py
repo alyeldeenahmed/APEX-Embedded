@@ -31,11 +31,16 @@ def estimate_back_emf(voltage,current,resistance,rpm):
 
 def inventory(path):
     data=json.loads(path.read_text())
-    missing=[k for k,v in data['parameters'].items() if not v['verified']]
+    missing=[k for k,v in data['parameters'].items() if not v['verified'] or
+             not isinstance(v.get('value'),(int,float)) or isinstance(v.get('value'),bool) or
+             not math.isfinite(v['value']) or v['value']<=0 or
+             (k=='drivetrain_efficiency' and v['value']>1)]
     gates=[k for k,v in data['qualification'].items() if not v]
     return dict(stage=data['stage'],actuator_outputs_enabled=data['actuator_outputs_enabled'],
                 gpio_map=data['gpio_map'],parameters=data['parameters'],missing_or_unverified=missing,
-                open_qualification=gates,ready_for_powered_v12_control=not missing and not gates)
+                open_qualification=gates,parameters_complete=not missing and not gates,
+                ready_for_powered_v12_control=False,
+                release_note='Phase 1 is a collector/model foundation. Completing the register does not implement or release powered V12 control.')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='mode',required=True)

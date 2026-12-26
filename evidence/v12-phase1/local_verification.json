@@ -5,7 +5,7 @@
   "motor_parameters_identified": false,
   "python_tests": {
     "status": "PASS",
-    "count": 92,
+    "count": 94,
     "log": "python_tests.txt"
   },
   "v12_esp32_compile": {

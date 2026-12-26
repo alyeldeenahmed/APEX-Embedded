@@ -70,11 +70,13 @@ test_stale_link_hides_old_readings (test_slow_monitor.SlowMonitorTests.test_stal
 test_unconfirmed_speed_is_labelled (test_slow_monitor.SlowMonitorTests.test_unconfirmed_speed_is_labelled) ... ok
 test_back_emf_uses_radians_and_copper_drop (test_v12_parameters.V12Tests.test_back_emf_uses_radians_and_copper_drop) ... ok
 test_bad_resistance_measurements_are_rejected (test_v12_parameters.V12Tests.test_bad_resistance_measurements_are_rejected) ... ok
+test_complete_register_does_not_release_collector_as_driving_controller (test_v12_parameters.V12Tests.test_complete_register_does_not_release_collector_as_driving_controller) ... ok
 test_impossible_back_emf_is_rejected (test_v12_parameters.V12Tests.test_impossible_back_emf_is_rejected) ... ok
 test_new_error_events_are_distinct_from_start_history (test_v12_parameters.V12Tests.test_new_error_events_are_distinct_from_start_history) ... ok
 test_register_keeps_missing_values_explicit_and_original_pins (test_v12_parameters.V12Tests.test_register_keeps_missing_values_explicit_and_original_pins) ... ok
 test_two_wire_estimate_retains_rotor_variation (test_v12_parameters.V12Tests.test_two_wire_estimate_retains_rotor_variation) ... ok
 test_unavailable_is_not_zero_and_valid_stationary_is_retained (test_v12_parameters.V12Tests.test_unavailable_is_not_zero_and_valid_stationary_is_retained) ... ok
+test_verified_flag_cannot_hide_a_missing_parameter (test_v12_parameters.V12Tests.test_verified_flag_cannot_hide_a_missing_parameter) ... ok
 test_wrong_firmware_and_output_modes_rejected (test_v12_parameters.V12Tests.test_wrong_firmware_and_output_modes_rejected) ... ok
 test_backwards_report_requires_boot_status (test_wheel_diagnostics.WheelDiagnosticsTests.test_backwards_report_requires_boot_status) ... ok
 test_control_demultiplexer_preserves_v2 (test_wheel_diagnostics.WheelDiagnosticsTests.test_control_demultiplexer_preserves_v2) ... ok
@@ -92,6 +94,6 @@ test_hard_sensor_fault_clears_history (test_wheel_speed.WheelSpeedTests.test_har
 test_held_expires_at_contract_limit (test_wheel_speed.WheelSpeedTests.test_held_expires_at_contract_limit) ... ok
 
 ----------------------------------------------------------------------
-Ran 92 tests in 0.239s
+Ran 94 tests in 0.228s
 
 OK

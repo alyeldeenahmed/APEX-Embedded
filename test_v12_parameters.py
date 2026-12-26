@@ -2,6 +2,7 @@ import json
 import math
 from pathlib import Path
 import unittest
+import tempfile
 from tools.v12_parameters import estimate_resistance,estimate_back_emf,inventory
 from v12_parameter_recorder import parse_line,Summary
 
@@ -22,6 +23,19 @@ class V12Tests(unittest.TestCase):
         r=estimate_resistance([.4,.5,.6],.2)
         self.assertAlmostEqual(r['median_ohm'],.3);self.assertAlmostEqual(r['minimum_ohm'],.2)
         self.assertIn('PROVISIONAL',r['status'])
+    def test_complete_register_does_not_release_collector_as_driving_controller(self):
+        data=json.loads((Path(__file__).parent/'config/v12_parameters.json').read_text())
+        for p in data['parameters'].values():p.update(value=1.,verified=True)
+        data['qualification']={k:True for k in data['qualification']}
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'parameters.json';p.write_text(json.dumps(data));r=inventory(p)
+        self.assertTrue(r['parameters_complete']);self.assertFalse(r['ready_for_powered_v12_control'])
+    def test_verified_flag_cannot_hide_a_missing_parameter(self):
+        data=json.loads((Path(__file__).parent/'config/v12_parameters.json').read_text())
+        data['parameters']['resistance_ohm']['verified']=True
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'parameters.json';p.write_text(json.dumps(data));r=inventory(p)
+        self.assertIn('resistance_ohm',r['missing_or_unverified'])
     def test_bad_resistance_measurements_are_rejected(self):
         for readings,lead in [([.1,.2,.3],.3),([.3,.4],.1),([.3,.4,.5],float('nan'))]:
             with self.assertRaises(ValueError):estimate_resistance(readings,lead)
