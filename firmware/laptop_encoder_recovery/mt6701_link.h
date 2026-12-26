@@ -17,8 +17,9 @@ public:
     bool saw_ack=false,saw_slow_read=false;
     const uint8_t addresses[]={0x06,0x46};
     for(uint8_t candidate:addresses) {
-      if(bus_.probe(candidate)!=0)continue;
-      saw_ack=true;
+      // Address-only probes are diagnostics, not a prerequisite for a real
+      // pointer-write/register-read transaction on the ESP32 driver.
+      if(bus_.probe(candidate)==0)saw_ack=true;
       for(unsigned mode=0;mode<2;++mode) {
         int raw=-1;
         if(!read_at(candidate,bool(mode),raw))continue;

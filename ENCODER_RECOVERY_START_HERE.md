@@ -44,6 +44,8 @@ physical buses. Both drivers were changed together to avoid sharing a controller
 - Wait 50 ms for encoder startup before discovery.
 - Clear the encoder bus using open-drain clocks and STOP, without EEPROM writes.
 - Discover the two manufacturer-supported addresses, 0x06 and 0x46.
+- Attempt real register transactions even if an address-only probe reports
+  NACK; a failed empty probe does not veto a successful data read.
 - Verify high register 0x03 then low register 0x04 at 100 kHz during discovery.
 - Prefer repeated-start transactions; try STOP/START if those register reads fail.
 - Require successful reads at the actual 400 kHz acquisition clock before READY.

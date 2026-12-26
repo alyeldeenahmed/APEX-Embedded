@@ -21,7 +21,7 @@
   "esp32_compile": {
     "status": "PASS",
     "core": "3.3.0",
-    "flash_bytes": 390775,
+    "flash_bytes": 390783,
     "static_ram_bytes": 24412
   },
   "original_v11_firmware_files_unchanged": 19,
@@ -47,7 +47,7 @@
     "mpu6050.h": "57acb52440e90faa5d82a3cffef52fbef89ccc211444273f8c835179387cfbd8",
     "mpu6050_esp32.h": "b1e682e7730c0f6aa2ed2c03a31c29e03bfb189a45c8e78d3ac93c41ff92604b",
     "mt6701_core.h": "a115c5ff2dc570787e5f5f9e3b16072cb4cdc0c3aea14e4b4b74002182fb4ff2",
-    "mt6701_link.h": "449c695bf139ed54747f0bda193889504e630f293811be3510c16853fe8dcea2",
+    "mt6701_link.h": "3c5bb6d47abb5cd691ed06adae20e39267e7e8bc5af50d611c75e4ad07e01ee3",
     "packet.h": "6405d44ade9eae1c79f7bfaada6d48310940d6f3dbf669281c9ada4bbb78e159",
     "receipt_watchdog.h": "40405463fa9c3b24dc360319b8a85fad94eb4a8dffa5949b3689bb5fee50c9ca",
     "segment_speed_window.h": "bf4982c5f1a4e121db75475b19db53440268afaa016a27c050965d06a775f446",
