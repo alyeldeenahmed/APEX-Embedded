@@ -8,6 +8,11 @@ from unittest.mock import patch
 SCRIPT = Path(__file__).parent/'tools/build_firmware.py'
 
 class BuildProfileTests(unittest.TestCase):
+    def test_encoder_recovery_is_a_separate_full_firmware(self):
+        command=self.command('--encoder-recovery')
+        self.assertEqual(Path(command[-1]).name,'laptop_encoder_recovery')
+        self.assertEqual(Path(command[command.index('--output-dir')+1]).name,'laptop-encoder-recovery')
+
     def command(self, *args):
         with patch('sys.argv', [str(SCRIPT), *args]), patch('subprocess.run') as run:
             runpy.run_path(str(SCRIPT), run_name='__main__')

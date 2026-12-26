@@ -21,20 +21,26 @@ def decode_diagnostic(p):
     from protocol import crc16
     if crc16(p[2:126])!=struct.unpack_from('<H',p,126)[0]:raise ValueError('Diagnostic CRC failed')
     flags=struct.unpack_from('<H',p,4)[0]
-    if flags&~1023 or p[6]>4 or p[107]>1 or p[124:126]!=b'\0\0':
+    profile=struct.unpack_from('<I',p,120)[0]
+    recovery=profile==1101
+    if flags&~1023 or p[6]>4 or p[107]>1 or (not recovery and p[124:126]!=b'\0\0'):
         raise ValueError('Reserved diagnostic field')
+    if recovery and (p[124] not in (0,0x06,0x46) or p[125]>6):
+        raise ValueError('Invalid encoder recovery diagnostics')
     values=struct.unpack_from('<12f',p,44)
     if not all(math.isfinite(v) for v in values):
         raise ValueError('Nonfinite diagnostic')
     profile=struct.unpack_from('<I',p,120)[0]
-    if profile not in (9,10,11):
+    if profile not in (9,10,11,1101):
         raise ValueError('Wrong integrated firmware profile')
     d=dict(type='integrated',flags=flags,unacked_pairs=p[6],
            boot=struct.unpack_from('<I',p,8)[0],report_us=struct.unpack_from('<Q',p,12)[0],
            source_us=struct.unpack_from('<Q',p,20)[0],accel_fit_start_us=struct.unpack_from('<Q',p,28)[0],
            accel_fit_end_us=struct.unpack_from('<Q',p,36)[0],armed=bool(flags&1),
            output_saturated=bool(flags&8),speed_limited=bool(flags&16),pending_acceleration=bool(flags&32),
-           stationary_neutral_ready=bool(flags&64),imu_axes_confirmed=bool(p[107]),profile=profile,manual_stop_only=profile in (10,11),imu_sensor_healthy=bool(flags&256),imu_sample_fresh=bool(flags&512))
+           stationary_neutral_ready=bool(flags&64),imu_axes_confirmed=bool(p[107]),profile=profile,manual_stop_only=profile in (10,11,1101),imu_sensor_healthy=bool(flags&256),imu_sample_fresh=bool(flags&512))
+    if recovery:
+        d.update(encoder_address=p[124] or None,encoder_link_state=('WAITING','SEARCHING','READY','LINE_STUCK','NO_ACK','REGISTER_READ_FAILED','FAST_READ_FAILED')[p[125]],encoder_i2c_controller=0)
     names=('speed_mps','target_mps','requested_accel_mps2','measured_accel_mps2','control_accel_mps2',
            'raw_accel_mps2','raw_control_accel_mps2','pulse_us','servo_us','steering_rad','acceleration_trim_us','feedback_coverage')
     d.update(zip(names,values))
@@ -116,7 +122,7 @@ class LaptopTestLink(IntegratedLink):
             if self.diagnostic and self.last_received is not None and time.monotonic()-self.last_received<.04:break
             if time.monotonic()>end:raise TimeoutError('No manual-test firmware status')
         d=self.diagnostic
-        if d['profile']!=11:raise RuntimeError('Upload firmware/laptop_manual/laptop_manual.ino for smooth manual-stop-only profile 11 testing')
+        if d['profile'] not in self.accepted_profiles:raise RuntimeError('Upload the matching manual firmware; accepted profiles: '+str(self.accepted_profiles))
         # Recover existing intent before attaching. A steering-only command must
         # not silently replace the currently running acceleration request.
         if self.user_acceleration:self.intent=(d['acceleration_intent']+1)&0xffffffff or 1
@@ -132,3 +138,7 @@ class LaptopTestLink(IntegratedLink):
             if self.last['flags']&2:self.arm()
         super().stop()
         self.user_acceleration=False;self.user_steering=False
+
+class EncoderRecoveryLink(LaptopTestLink):
+    """Same manual command semantics, distinct encoder-recovery firmware identity."""
+    accepted_profiles=(1101,)

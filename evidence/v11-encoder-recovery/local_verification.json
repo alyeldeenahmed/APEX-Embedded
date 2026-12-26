@@ -1,0 +1,60 @@
+{
+  "firmware": "V11.1 integrated encoder recovery",
+  "profile": 1101,
+  "gpio": {
+    "encoder_sda": 10,
+    "encoder_scl": 11,
+    "imu_sda": 8,
+    "imu_scl": 9,
+    "imu_int": 7,
+    "esc": 4,
+    "servo": 5
+  },
+  "i2c_controller": {
+    "encoder": 0,
+    "imu": 1
+  },
+  "python_tests": {
+    "status": "PASS",
+    "count": 100
+  },
+  "esp32_compile": {
+    "status": "PASS",
+    "core": "3.3.0",
+    "flash_bytes": 390775,
+    "static_ram_bytes": 24412
+  },
+  "original_v11_firmware_files_unchanged": 19,
+  "upload_performed": false,
+  "hardware_ack_verified": false,
+  "controller_semantics": "Original V11 manual-STOP-only behavior retained; not V12 MPC body-acceleration control",
+  "encoder_addresses": [
+    6,
+    70
+  ],
+  "acquisition_hz": 400000,
+  "sample_gap_bound_us": 1000,
+  "firmware_sha256": {
+    "acceleration_control.h": "c5d55ddad1cc160f7cf9d31cb9b07fbe0144aeb2a2f672a92b453c5f44b09551",
+    "acceleration_estimate.h": "11f4cc3efcbb93819311daa361409fa0bdd4f951e911234ed349665ed5778eb9",
+    "command_protocol.h": "e6171188be9baca8b7081dd7a8752d3607b502c4a6e0a68d4b217e40cb5bfdfa",
+    "encoder_math.h": "03c4b304fdb4fef0baf5a6d0a9b39dcd6e750bbca8e5be21cc5f573af2b68aea",
+    "imu_config.h": "ef2854ce547c8215bf7da64f6e62592f3ab4d07dafc8b8afa07054b84347cdb3",
+    "integrated_endpoint.h": "d3db78f7a737b89d7e308d0866f101b49a75d6996675c7e123301eb2c03aa0e3",
+    "integration_config.h": "b7996375ed26535e7113194037798d21bc74e2de56726a7a88f23e50e8e4f8db",
+    "laptop_encoder_recovery.ino": "1c859bda5169106d775230db1ab5ea2d3c7d822e2d142f5f1d976059a2bf5d9f",
+    "motor_encoder.h": "eb8cb279a4447141a60e7d0b21fad9525215dde54207b081f141d9a2fb635a80",
+    "mpu6050.h": "57acb52440e90faa5d82a3cffef52fbef89ccc211444273f8c835179387cfbd8",
+    "mpu6050_esp32.h": "b1e682e7730c0f6aa2ed2c03a31c29e03bfb189a45c8e78d3ac93c41ff92604b",
+    "mt6701_core.h": "a115c5ff2dc570787e5f5f9e3b16072cb4cdc0c3aea14e4b4b74002182fb4ff2",
+    "mt6701_link.h": "449c695bf139ed54747f0bda193889504e630f293811be3510c16853fe8dcea2",
+    "packet.h": "6405d44ade9eae1c79f7bfaada6d48310940d6f3dbf669281c9ada4bbb78e159",
+    "receipt_watchdog.h": "40405463fa9c3b24dc360319b8a85fad94eb4a8dffa5949b3689bb5fee50c9ca",
+    "segment_speed_window.h": "bf4982c5f1a4e121db75475b19db53440268afaa016a27c050965d06a775f446",
+    "steering_pwm.h": "3e85baf2b9c69c15f9399ad44c17022b0b0381f6ea2169413080d90551aa1f3b",
+    "vehicle_config.h": "dd3d98fe5646ea7d55b05c7d288b8e395f011d889af14e1be331e659464c1acf",
+    "vehicle_core.h": "f0a1dbbe59ba0f3415e3fb05e56086f769e883308fe8ea0ae57bb590bd253a9d",
+    "wheel_health.h": "34a546b2f8b046db6e5a5afc189f3a109c382ad7a73d90e7f4234b5c2d35cc3d"
+  },
+  "physical_test_required": "READY plus advancing source times, valid speed windows and changing counts under hand rotation; software tests do not establish a live ACK"
+}
