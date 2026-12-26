@@ -1,0 +1,30 @@
+{
+  "stage": "V12 phase 1 parameter collection and model foundation",
+  "hardware_tested": false,
+  "actuator_outputs_enabled": false,
+  "motor_parameters_identified": false,
+  "python_tests": {
+    "status": "PASS",
+    "count": 92,
+    "log": "python_tests.txt"
+  },
+  "v12_esp32_compile": {
+    "status": "PASS",
+    "esp32_core": "3.3.0",
+    "flash_bytes": 345587,
+    "static_ram_bytes": 23428,
+    "upload_performed": false
+  },
+  "original_v11_files_hash_verified": 19,
+  "cpp_model_and_full_matrix": "See the workflow on the V12 development branch for the published revision; local machine has no host g++",
+  "gpio_map": {
+    "encoder_sda": 10,
+    "encoder_scl": 11,
+    "imu_sda": 8,
+    "imu_scl": 9,
+    "imu_int": 7,
+    "esc": 4,
+    "servo": 5
+  },
+  "missing_parameters": "Explicit nulls/provisional status in config/v12_parameters.json; synthetic model-test constants are not motor calibration"
+}

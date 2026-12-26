@@ -36,6 +36,13 @@ class BuildProfileTests(unittest.TestCase):
         self.assertEqual(Path(command[-1]).name,'laptop_manual')
         self.assertEqual(Path(command[command.index('--output-dir')+1]).name,'laptop-manual')
 
+    def test_v12_parameter_profile_is_separate_and_cannot_enable_outputs(self):
+        command=self.command('--v12-parameters')
+        self.assertEqual(Path(command[-1]).name,'v12_parameter_bench')
+        self.assertEqual(Path(command[command.index('--output-dir')+1]).name,'v12-parameters')
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):self.command('--v12-parameters','--enable-outputs')
+
     def test_bench_cannot_enable_outputs(self):
         for args in [[], ['--imu'], ['--bench'], ['--encoder-bench']]:
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()):

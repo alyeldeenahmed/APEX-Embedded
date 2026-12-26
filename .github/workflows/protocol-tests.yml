@@ -39,6 +39,8 @@ jobs:
           arduino-cli core install esp32:esp32@3.3.0 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
       - name: Compile explicit manual-stop-only laptop test
         run: python tools/build_firmware.py --laptop-manual
+      - name: Compile V12 read-only parameter collector (original V11 pins)
+        run: python tools/build_firmware.py --v12-parameters
       - name: Compile full closed-loop integrated car
         run: python tools/build_firmware.py --integrated
       - name: Compile N16R8 UART telemetry prototype
@@ -57,6 +59,11 @@ jobs:
         run: python tools/build_firmware.py --vehicle --wheel-diagnostics-v2
       - name: Compile planned 200 Hz IMU telemetry profile
         run: python tools/build_firmware.py --vehicle --telemetry-hz 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32-s3-v12-parameter-collector-no-outputs
+          path: build/v12-parameters/
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: esp32-s3-n16r8-vehicle-200hz

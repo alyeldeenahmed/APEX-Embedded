@@ -1,5 +1,7 @@
 # APEX Embedded
 
+**V12 development has started:** [parameter collection and model foundation](V12_START_HERE.md), using the original V11 GPIO map. The V12 collector is read-only and has no actuator output path. It does not replace the V11 laptop controller or certify powered acceleration tracking. Motor constants, ESC mapping and corrected CG acceleration are still qualification inputs.
+
 ## Current project record
 
 Start with the [project architecture, components, measurements and current wiring](docs/PROJECT_RECORD.md), [verification register](docs/PROJECT_VERIFICATION.md), and [remaining work](docs/PROJECT_REMAINING_WORK.md).

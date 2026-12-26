@@ -1,0 +1,13 @@
+parameter,unit,actual_value,uncertainty_or_resolution,method,conditions,source_file,status
+complete_car_mass,kg,,,,battery_and_all_equipment_installed,,pending
+battery_voltage,V,,,,measured_at_test_time,,pending
+probe_short_resistance,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_1,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_2,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_3,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_4,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_5,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_6,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_7,ohm,,,,power_off_and_motor_isolated,,pending
+motor_resistance_rotor_8,ohm,,,,power_off_and_motor_isolated,,pending
+drivetrain_efficiency,ratio,,,,distinguish_estimate_from_measurement,,pending

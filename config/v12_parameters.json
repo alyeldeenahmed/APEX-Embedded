@@ -1,0 +1,38 @@
+{
+  "schema": "apex.v12.parameter_register.v1",
+  "stage": "parameter_collection_and_offline_model",
+  "actuator_outputs_enabled": false,
+  "command": {"name": "a_cmd", "meaning": "inertial CG acceleration resolved along body x: dvx_dt - yaw_rate * vy", "unit": "m/s^2"},
+  "gpio_map": {"encoder_sda": 10, "encoder_scl": 11, "imu_sda": 8, "imu_scl": 9, "imu_int": 7, "esc": 4, "servo": 5},
+  "parameters": {
+    "mass_kg": {"value": 1.670, "status": "provisional_mpc_value", "verified": false},
+    "wheel_radius_m": {"value": 0.0325, "status": "owner_diameter_65mm_unloaded", "verified": true},
+    "gear_ratio_motor_per_wheel": {"value": 8.27, "status": "owner_confirmed_stock_tt02_nominal", "verified": true},
+    "encoder_counts_per_motor_rev": {"value": 16384, "status": "mt6701_scale", "verified": true},
+    "resistance_ohm": {"value": null, "status": "measurement_required", "verified": false},
+    "kt_nm_a": {"value": null, "status": "identification_required", "verified": false},
+    "ke_v_per_rad_s": {"value": null, "status": "identification_required", "verified": false},
+    "drivetrain_efficiency": {"value": null, "status": "identification_or_labelled_initial_estimate_required", "verified": false},
+    "battery_voltage_v": {"value": null, "status": "actual_reading_required_nominal_7p4_not_a_measurement", "verified": false}
+  },
+  "manufacturer_reference": {
+    "motor": "Tamiya 54358 RS-540 Torque-Tuned",
+    "recommended_voltage_v": [6.6, 7.2],
+    "recommended_load_rpm_at_7p2v": 16000,
+    "recommended_load_current_a_at_7p2v": 10,
+    "torque_at_maximum_efficiency_nm_at_7p2v": 0.030,
+    "not_stall_torque": true,
+    "not_no_load_speed": true,
+    "sources": ["https://www.tamiya.com/japan/products/54358/index.html", "https://www.tamiya.com/english/products/54358/index.html"],
+    "interpretation": "Japanese source disambiguates the English torque/speed labels. These values do not uniquely identify Rm, Kt, Ke or drivetrain efficiency."
+  },
+  "qualification": {
+    "motor_parameters_identified": false,
+    "esc_voltage_pulse_map_verified": false,
+    "imu_body_axes_verified": false,
+    "imu_bias_and_gravity_compensation_verified": false,
+    "imu_to_cg_position_verified": false,
+    "ground_acceleration_tracking_verified": false
+  },
+  "legacy_evidence": "V9/V10 PWM/speed logs do not contain measured motor-terminal voltage/current or qualified CG acceleration; do not infer uniquely identified motor constants from them."
+}
